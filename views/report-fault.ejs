@@ -1,0 +1,24 @@
+<%- include('header', { title: 'REIL Complaint Portal' }) %>
+
+<section style="min-height: 50vh; margin-left: 20px;">
+  <h2>Report a Fault</h2>
+  <form action="/report-fault" method="POST" style="max-width: 600px;">
+    
+    <label>Your Name: <span style="color: red;">*</span></label>
+    <input type="text" name="userName" class="input" required />
+
+    <label>Village: <span style="color: red;">*</span></label>
+    <input type="text" name="village" class="input" required />
+
+    <label>Contact Number: <span style="color: red;">*</span></label>
+    <input type="tel" name="contact" class="input" required pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian phone number starting with 6-9" />
+
+    <label>Fault Description: <span style="color: red;">*</span></label>
+    <textarea name="description" class="input" rows="4" required></textarea>
+
+    <button type="submit" class="btn">Submit Fault</button>
+    <br><br>
+  </form>
+</section>
+
+<%- include('footer') %>

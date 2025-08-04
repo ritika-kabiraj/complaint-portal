@@ -1,0 +1,44 @@
+<!-- TECHNICIAN DASHBOARD -->
+<%- include('header', { title: 'REIL Complaint Portal' }) %>
+
+<section style="margin: 20px; min-height: 60vh;">
+  <h2>Welcome, <%= technician.name %>!</h2>
+  <% if (faults.length === 0) { %>
+    <p>No assigned faults.</p>
+  <% } else { %>
+    <table border="1" cellpadding="8" cellspacing="0" style="width:100%; margin-top:1rem; border-collapse:collapse;">
+      <thead style="background-color:#002f6c; color:white;">
+        <tr>
+          <th>ID</th>
+          <th>Village</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Mark Resolved</th>
+          <th>Closed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% faults.forEach(fault => { %>
+          <tr>
+            <td><%= fault.id %></td>
+            <td><%= fault.village %></td>
+            <td><%= fault.description %></td>
+            <td><%= fault.status %></td>
+            <td>
+              <form action="/technician/resolve/<%= fault.id %>" method="POST">
+                <select name="resolved" onchange="this.form.submit()">
+                  <option value="">--Select--</option>
+                  <option value="true" <%= fault.technicianResolved ? 'selected' : '' %>>Resolved</option>
+                  <option value="false" <%= !fault.technicianResolved ? 'selected' : '' %>>Not Resolved</option>
+                </select>
+              </form>
+            </td>
+            <td><%= fault.isClosed ? 'Yes' : 'No' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('footer') %>

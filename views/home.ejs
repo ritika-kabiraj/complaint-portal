@@ -1,0 +1,27 @@
+<%- include('header', { title: 'REIL Complaint Portal' }) %>
+<div style="background-color: #23579c; padding: 0.5rem;  ">
+  </div>
+<section style="
+  text-align: center;
+  padding: 6rem 1rem; 
+  background: url('/images/american-public-power-association-XGAZzyLzn18-unsplash.jpg') center center / cover no-repeat;
+  color: white;
+  max-height: 1000px;
+">
+
+  <h2>Welcome to the REIL Complaint Portal</h2>
+  <div style="color: darkblue;">
+  <p>Please use this portal to lodge complaints related to REIL solar installations or to manage fault resolutions. </p>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <a href="/login?role=user" class="btn" style="margin: 0.5rem;  box-shadow: 2px 2px 5px rgba(226, 214, 214, 0.7);">User Login</a>
+    <a href="/login?role=technician" class="btn" style="margin: 0.5rem; background-color: #006400; box-shadow: 2px 2px 5px rgba(226, 214, 214, 0.7);">Technician Login</a>
+    <a href="/login?role=admin" class="btn" style="margin: 0.5rem; background-color: #8B0000;  box-shadow: 2px 2px 5px rgba(226, 214, 214, 0.7);">Admin Login</a>
+  </div>
+  <div style="height: 100px;"></div>
+</section>
+<div style="background-color: #23579c; padding: 0.5rem; ">
+  </div>
+
+<%- include('footer') %>

@@ -1,0 +1,117 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<%- include('header', { title: 'REIL Complaint Portal' }) %>
+
+<style>
+  table {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    text-align: center;
+    padding: 10px;
+    vertical-align: middle;
+  }
+
+  th {
+    background-color: #002f6c;
+    color: white;
+  }
+
+  td form {
+    margin: 0;
+  }
+
+  select {
+    padding: 5px;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+
+  .badge {
+    padding: 4px 8px;
+    background-color: green;
+    color: white;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  section.dashboard {
+    margin: 20px;
+  }
+</style>
+
+<section class="dashboard">
+  <h2>Admin Dashboard - Reported Faults</h2>
+  <% if (faults.length === 0) { %>
+    <p>No faults reported yet.</p>
+  <% } else { %>
+    <table border="1" cellpadding="8" cellspacing="0" style="width:100%; margin-top:10px; border-collapse:collapse;">
+      <thead style="background-color:#002f6c; color:white;">
+  <tr>
+    <th>ID</th>
+    <th>User Name</th>
+    <th>Village</th>
+    <th>Contact</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Assigned Technician</th>
+    <th>Assign Technician</th> 
+    <th>Resolved (User/Tech)</th>
+    <th>Final Close</th>
+  </tr>
+</thead>
+
+      <tbody>
+        <% faults.forEach(fault => { %>
+          <tr>
+            <td><%= fault.id %></td>
+            <td><%= fault.user_name %></td>
+            <td><%= fault.village %></td>
+            <td><%= fault.contact %></td>
+            <td><%= fault.description %></td>
+            <td><%= fault.status %></td>
+            <td><%= fault.assignedTechnician || 'Not Assigned' %></td>
+            <td>
+              <form action="/admin/assign-technician/<%= fault.id %>" method="POST">
+                <select name="technicianName" required>
+                  <option value="">Assign Technician</option>
+                  <% technicians.forEach(tech => { %>
+                    <option value="<%= tech.name %>"><%= tech.name %></option>
+                  <% }) %>
+                </select>
+                <button type="submit" class="btn">Assign</button>
+              </form>
+            </td>
+            <td >
+              <i class="fa-solid fa-user" style="color:<%= fault.userResolved ? 'green' : 'gray' %>"></i>
+              <i class="fa-solid fa-wrench" style="color:<%= fault.technicianResolved ? 'green' : 'gray' %>"></i>
+            </td>
+            <td>
+              <% if (fault.isClosed) { %>
+                <span class="badge">Closed</span>
+              <% } else { %>
+                <form action="/admin/close/<%= fault.id %>" method="POST">
+                  <select name="close" onchange="this.form.submit()">
+                    <option value="">--Select--</option>
+                    <option value="true">Close</option>
+                  </select>
+                </form>
+              <% } %>
+            </td>
+            
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('footer') %>

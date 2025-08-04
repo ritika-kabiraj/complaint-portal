@@ -1,0 +1,20 @@
+<%- include('header', { title: 'REIL Complaint Portal' }) %>
+
+<section style="max-width: 400px; margin: 3rem auto; text-align: center; min-height: 50vh;">
+  <br>
+  <br>
+  <h1>Verify OTP</h1>
+
+  <% if (message) { %>
+    <p><strong><%= message %></strong></p>
+  <% } %>
+
+  <form action="/verify-otp" method="POST">
+    <div style="width: 100%;"><label for="otp">Enter OTP:</label></div>
+    <input type="text" name="otp" required />
+    <br><br>
+    <button type="submit">Verify</button>
+  </form>
+</section>
+
+<%- include('footer') %>

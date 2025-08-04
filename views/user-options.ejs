@@ -1,0 +1,54 @@
+<%- include('header', {title:'REIL Complaint Portal'}) %>
+
+<section>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      /* margin-top: 100px; */
+      background-color: #f9f9f9;
+      min-height: 50vh;
+    }
+    h1 {
+      color: #333;
+    }
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin-top: 50px;
+      min-height: 40vh;
+    }
+    .option-button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      background-color: #002f6c;
+      color: white;
+      cursor: pointer;
+      width: 300px;
+      transition: background-color 0.3s;
+    }
+    .option-button:hover {
+      background-color: #002f6c;
+    }
+  </style>
+<body>
+  <br>
+  <br>
+  <h1>Welcome, <%= user.name %>!</h1>
+
+  <div class="options-container">
+    <button class="option-button" onclick="location.href='/report-fault'">
+      Lodge New Complaint
+    </button>
+    <button class="option-button" onclick="location.href='/complaint-dashboard'">
+      View Previous Complaints
+    </button>
+  </div>
+</body>
+</section>
+
+<%- include('footer') %>

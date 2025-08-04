@@ -1,0 +1,38 @@
+{
+  "name": "complaint-portal",
+  "version": "1.0.0",
+  "description": "A portal to submit and manage user complaints.",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js",
+    "dev": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ritika-kabiraj/complaint-portal.git"
+  },
+  "keywords": [
+    "complaint",
+    "portal",
+    "feedback"
+  ],
+  "author": "Ritika Kabiraj",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ritika-kabiraj/complaint-portal/issues"
+  },
+  "homepage": "https://github.com/ritika-kabiraj/complaint-portal#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.16.1",
+    "mysql2": "^3.14.1",
+    "nodemailer": "^7.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
